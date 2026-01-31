@@ -1,35 +1,115 @@
+import { AntDesign } from '@expo/vector-icons';
 import { Tabs } from 'expo-router';
 import React from 'react';
+import { Animated, Text, View } from 'react-native';
 
-import { HapticTab } from '@/components/haptic-tab';
-import { IconSymbol } from '@/components/ui/icon-symbol';
-import { Colors } from '@/constants/theme';
-import { useColorScheme } from '@/hooks/use-color-scheme';
-
-export default function TabLayout() {
-  const colorScheme = useColorScheme();
-
+const TabIcon = ({ focused, name, label }) => {
   return (
-    <Tabs
-      screenOptions={{
-        tabBarActiveTintColor: Colors[colorScheme ?? 'light'].tint,
-        headerShown: false,
-        tabBarButton: HapticTab,
-      }}>
+    <View className="items-center justify-center">
+      <Animated.View
+        className={`w-16 h-8 rounded-3xl items-center justify-center  ${
+          focused ? 'bg-orange-600/35 shadow-lg' : 'bg-none'
+        }`}
+        style={{
+          transform: [{ scale: focused ? 1.1 : 1 }],
+        }}
+      >
+        <AntDesign
+          name={name}
+          size={21}
+          color={focused ? '#1a1a1a' : '#555'}
+        />
+      </Animated.View>
+      <Text
+        numberOfLines={1}
+        ellipsizeMode="tail"
+        className={`mt-1 text-sm font-medium w-20 text-center ${
+          focused ? 'text-gray-900' : 'text-gray-500'
+        }`}
+      >
+        {label}
+      </Text>
+    </View>
+  );
+};
+
+const _layout = () => {
+  return (
+    <Tabs>
       <Tabs.Screen
+
         name="index"
         options={{
           title: 'Home',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="house.fill" color={color} />,
+          headerShown: false,
+          tabBarShowLabel: false,
+           tabBarStyle: {
+        
+                height: 120,
+                paddingTop: 20,
+                width: '100%',
+              },
+          tabBarIcon: ({ focused }) => (
+            <TabIcon focused={focused} name="home" label="Home" />
+          ),
         }}
       />
+
       <Tabs.Screen
-        name="explore"
+        name="calculator"
         options={{
-          title: 'Explore',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="paperplane.fill" color={color} />,
+          title: 'Calculator',
+          headerShown: false,
+          tabBarShowLabel: false,
+          tabBarStyle: {
+        
+                height: 120,
+                paddingTop: 20,
+                width: '100%',
+              },
+          tabBarIcon: ({ focused }) => (
+            <TabIcon focused={focused} name="calculator" label="Calculator" />
+          ),
+        }}
+      />
+
+      <Tabs.Screen
+        name="news"
+        options={{
+          title: 'News',
+          headerShown: false,
+          tabBarShowLabel: false,
+          tabBarStyle: {
+        
+                height: 120,
+                paddingTop: 20,
+                width: '100%',
+              },
+          tabBarIcon: ({ focused }) => (
+            <TabIcon focused={focused} name="book" label="News" />
+          ),
+        }}
+      />
+
+      <Tabs.Screen
+        name="settings"
+        options={{
+          title: 'Settings',
+          headerShown: false,
+          tabBarShowLabel: false,
+          tabBarStyle: {
+        
+                height: 120,
+                paddingTop: 20,
+                width: '100%',
+              },
+          tabBarIcon: ({ focused }) => (
+            <TabIcon focused={focused} name="setting" label="Settings" />
+          ),
         }}
       />
     </Tabs>
   );
-}
+};
+
+export default _layout;
